@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>意大利冬访 · 2027 旅行地图</title>
+  <meta name="description" content="2027 年 1 月 20–30 日意大利冬访，团程地图、景点导览、美食与天气穿衣指南。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/leaflet.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="assets/streets.js"></script>
+  <script defer src="assets/food-credits.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a class="brand" href="#" aria-label="意大利冬访首页"><span class="brand-mark" data-icon="compass"></span><span>ITALIA<span class="brand-divider"></span><small>冬访地图</small></span></a>
+      <nav aria-label="主导航"><a href="#journey" class="nav-current">行程与地图</a><a href="#explore">城市、景点与餐馆</a><a href="#guide">旅行指南</a></nav>
+      <div class="top-actions"><button class="install-button" id="offline-download" type="button" hidden>离线资料</button><button class="install-button" id="install-app" type="button" hidden>安装到桌面</button><button class="saved-button" id="open-saved" type="button" data-icon-left="heart">收藏 <span id="saved-count">0</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span></span> ITALIA IN INVERNO <span></span></p>
+          <h1 id="main-title">意大利冬访<span>从罗马到米兰</span></h1>
+          <p class="hero-sub">古典遗迹、文艺复兴与设计之城</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#journey">探索行程 <span data-icon="arrow-down"></span></a>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span class="eyebrow">JANUARY 2027</span>
+          <strong>01.20 <i></i> 01.30</strong>
+          <p>11 天 · 9 晚 · 意大利支队</p>
+        </div>
+        <div class="photo-credit"><span data-icon="pin"></span> 佛罗伦萨 · 圣母百花大教堂</div>
+      </div>
+    </section>
+
+    <section class="shell section" id="journey" aria-labelledby="journey-title">
+      <div class="section-heading">
+        <div><p class="eyebrow kicker">01 / THE JOURNEY</p><h2 id="journey-title">行程与离线地图</h2></div>
+        <p class="heading-note">点日期看当天安排，点图钉探索城市。<br>集合、发车与入场以领队确认单为准。</p>
+      </div>
+      <div id="journey-dates" class="day-strip" aria-label="选择行程日期"></div>
+      <div class="journey-grid">
+        <div class="map-card">
+          <div id="travel-map" aria-label="意大利离线地图"></div>
+          <div class="map-switch group" aria-label="地图底图"><button id="street-layer" type="button" aria-pressed="true">离线地图</button><button id="google-layer" type="button" aria-pressed="false">Google 地图</button></div>
+          <label class="map-city-label">城市 <select id="map-city" aria-label="地图城市"></select></label>
+          <div class="map-tools" id="map-tools"><button type="button" id="map-plus" aria-label="放大地图" data-icon="plus"></button><button type="button" id="map-minus" aria-label="缩小地图" data-icon="minus"></button><button type="button" id="map-reset" aria-label="回到城市地图" title="回到城市" data-icon="target"></button></div>
+          <div class="map-legend" id="map-legend"><span class="legend-line"></span> 城际大巴示意 <span class="legend-dot"></span> 当天停靠</div>
+          <p id="map-status" role="status" hidden></p>
+        </div>
+        <aside class="day-panel" id="day-panel" aria-live="polite" aria-label="当天日程"></aside>
+      </div>
+      <div id="map-links" class="map-links"></div>
+    </section>
+
+    <section class="discovery" id="explore" aria-labelledby="explore-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <div><p class="eyebrow kicker">02 / EXPLORE ITALIA</p><h2 id="explore-title">城市、景点与餐馆</h2></div>
+          <label class="search"><span data-icon="search"></span><input id="search" placeholder="搜索城市、景点、餐馆或意大利语名" type="search" aria-label="搜索城市、景点与餐馆"></label>
+        </div>
+        <div id="city-cards" class="city-cards"></div>
+        <div class="sights-top">
+          <h3 id="sights-title">全部景点</h3>
+          <div class="filter-row" id="sight-filter" aria-label="景点筛选"></div>
+        </div>
+        <div class="sights-grid" id="sights-grid"></div>
+        <div class="more-wrap" id="more-sights-wrap"><button class="button outline" type="button" id="more-sights"></button></div>
+      </div>
+    </section>
+
+    <section class="shell section" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div><p class="eyebrow kicker">03 / FIELD GUIDE</p><h2 id="guide-title">冬季旅行指南</h2></div>
+        <p class="heading-note">按城市查看穿衣和美食。<br>跨城、接送机和场馆入场跟随团队。</p>
+      </div>
+      <div class="guide-navigation">
+        <div class="filter-row" id="guide-tabs" aria-label="指南主题"></div>
+        <label class="guide-select">城市 <select id="guide-city" aria-label="指南城市"></select></label>
+      </div>
+      <div id="guide-content"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell foot-inner"><span class="brand-mark" data-icon="compass"></span><div><strong>ITALIA · 意大利冬访</strong><p>2027 年 1 月 20 日 – 30 日</p></div><button type="button" class="button footer-source" id="open-sources" data-icon-left="book">资料与地图来源</button></div>
+  </footer>
+
+  <dialog id="detail-dialog" class="dialog" aria-labelledby="detail-heading"><button type="button" class="dialog-close" aria-label="关闭景点详情" data-close="detail" data-icon="x"></button><div id="detail-content"></div></dialog>
+  <dialog id="saved-dialog" class="dialog compact-dialog" aria-labelledby="saved-heading"><button type="button" class="dialog-close" aria-label="关闭收藏" data-close="saved" data-icon="x"></button><div id="saved-content"></div></dialog>
+  <dialog id="sources-dialog" class="dialog compact-dialog" aria-labelledby="sources-heading"><button type="button" class="dialog-close" aria-label="关闭资料来源" data-close="sources" data-icon="x"></button><div id="sources-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
