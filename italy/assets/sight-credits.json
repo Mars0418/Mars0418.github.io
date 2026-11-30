@@ -1,0 +1,170 @@
+{
+  "forum": {
+    "image": "sight-forum",
+    "title": "Roman Forum",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foro_Romano_Musei_Capitolini_Roma.jpg/330px-Foro_Romano_Musei_Capitolini_Roma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Roman_Forum",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Foro_Romano_Musei_Capitolini_Roma.jpg/3840px-Foro_Romano_Musei_Capitolini_Roma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "constantine": {
+    "image": "sight-constantine",
+    "title": "Arch of Constantine",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Arch_of_Constantine_%28Rome%29_-_South_side%2C_from_Via_triumphalis.jpg/330px-Arch_of_Constantine_%28Rome%29_-_South_side%2C_from_Via_triumphalis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Arch_of_Constantine",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Arch_of_Constantine_%28Rome%29_-_South_side%2C_from_Via_triumphalis.jpg/3840px-Arch_of_Constantine_%28Rome%29_-_South_side%2C_from_Via_triumphalis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "musei": {
+    "image": "sight-musei",
+    "title": "Bramante Staircase",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg/330px-Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Bramante_Staircase",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg/3840px-Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "angelo": {
+    "image": "sight-angelo",
+    "title": "Castel Sant'Angelo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Castel_Sant%27Angelo_at_Night.jpg/330px-Castel_Sant%27Angelo_at_Night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Castel_Sant'Angelo",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Castel_Sant%27Angelo_at_Night.jpg/3840px-Castel_Sant%27Angelo_at_Night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "angelbridge": {
+    "image": "sight-angelbridge",
+    "title": "Ponte Sant'Angelo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sant%27Angelo_bridge%2C_dusk%2C_Rome%2C_Italy.jpg/330px-Sant%27Angelo_bridge%2C_dusk%2C_Rome%2C_Italy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Ponte_Sant'Angelo",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sant%27Angelo_bridge%2C_dusk%2C_Rome%2C_Italy.jpg/3840px-Sant%27Angelo_bridge%2C_dusk%2C_Rome%2C_Italy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "spanish": {
+    "image": "sight-spanish",
+    "title": "Spanish Steps",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Piazza_di_Spagna_%28Rome%29_0004.jpg/330px-Piazza_di_Spagna_%28Rome%29_0004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Spanish_Steps",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Piazza_di_Spagna_%28Rome%29_0004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "accademia": {
+    "image": "sight-accademia",
+    "title": "Galleria dell'Accademia",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/David_at_the_Galleria_dell%27Accademia_%2861351%29.jpg/330px-David_at_the_Galleria_dell%27Accademia_%2861351%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Galleria_dell'Accademia",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/David_at_the_Galleria_dell%27Accademia_%2861351%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "baptistery": {
+    "image": "sight-baptistery",
+    "title": "Florence Baptistery",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Baptistery%2C_Florence.jpg/330px-Baptistery%2C_Florence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Florence_Baptistery",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Baptistery%2C_Florence.jpg/3840px-Baptistery%2C_Florence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "vecchio": {
+    "image": "sight-vecchio",
+    "title": "Palazzo Vecchio",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Piazza_della_signoria%2C_palazzo_vecchio%2C_veduta_01.jpg/330px-Piazza_della_signoria%2C_palazzo_vecchio%2C_veduta_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Palazzo_Vecchio",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Piazza_della_signoria%2C_palazzo_vecchio%2C_veduta_01.jpg/3840px-Piazza_della_signoria%2C_palazzo_vecchio%2C_veduta_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "medici": {
+    "image": "sight-medici",
+    "title": "Palazzo Medici Riccardi",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Palazzo_Medici_Riccardi-Florence.jpg/330px-Palazzo_Medici_Riccardi-Florence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Palazzo_Medici_Riccardi",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Palazzo_Medici_Riccardi-Florence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "signoria": {
+    "image": "sight-signoria",
+    "title": "Piazza della Signoria",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Piazza_Signoria_-_Firenze.jpg/330px-Piazza_Signoria_-_Firenze.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Piazza_della_Signoria",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Piazza_Signoria_-_Firenze.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "croce": {
+    "image": "sight-croce",
+    "title": "Santa Croce, Florence",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bas%C3%ADlica_de_la_Santa_Cruz%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_95.jpg/330px-Bas%C3%ADlica_de_la_Santa_Cruz%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_95.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Santa_Croce%2C_Florence",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bas%C3%ADlica_de_la_Santa_Cruz%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_95.jpg/3840px-Bas%C3%ADlica_de_la_Santa_Cruz%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_95.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "unibo": {
+    "image": "sight-unibo",
+    "title": "Palazzo Poggi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Palazzo_Poggi_-_Bologna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "https://en.wikipedia.org/wiki/Palazzo_Poggi",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Palazzo_Poggi_-_Bologna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "porticoes": {
+    "image": "sight-porticoes",
+    "title": "Porticoes of Bologna",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Portici-1.jpg/330px-Portici-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Porticoes_of_Bologna",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Portici-1.jpg/3840px-Portici-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "maggiore": {
+    "image": "sight-maggiore",
+    "title": "Piazza Maggiore",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Piazza_Maggiore_2025.jpg/330px-Piazza_Maggiore_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Piazza_Maggiore",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Piazza_Maggiore_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "scala": {
+    "image": "sight-scala",
+    "title": "La Scala",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Exterior_Teatro_Alla_Scala_high_quality_01.jpg/330px-Exterior_Teatro_Alla_Scala_high_quality_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/La_Scala",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Exterior_Teatro_Alla_Scala_high_quality_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "galleria": {
+    "image": "sight-galleria",
+    "title": "Galleria Vittorio Emanuele II",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Galleria_Milano_%28179532365%29.jpeg/330px-Galleria_Milano_%28179532365%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Galleria_Vittorio_Emanuele_II",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Galleria_Milano_%28179532365%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "novecento": {
+    "image": "sight-novecento",
+    "title": "Museo del Novecento",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Arengario_Milano_Museo_900.jpg/330px-Arengario_Milano_Museo_900.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Museo_del_Novecento",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Arengario_Milano_Museo_900.jpg/3840px-Arengario_Milano_Museo_900.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "adi": {
+    "image": "sight-adi",
+    "title": "ADI Design Museum",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/ADI_Design_Museum.jpg/330px-ADI_Design_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/ADI_Design_Museum",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/ADI_Design_Museum.jpg/3840px-ADI_Design_Museum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "peace": {
+    "image": "sight-peace",
+    "title": "Arco della Pace",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Triumphal_arch_in_Milan_%288870285141%29.jpg/330px-Triumphal_arch_in_Milan_%288870285141%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Porta_Sempione",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Triumphal_arch_in_Milan_%288870285141%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  },
+  "sempione": {
+    "image": "sight-sempione",
+    "title": "Parco Sempione",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg/330px-Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://en.wikipedia.org/wiki/Parco_Sempione",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg/3840px-Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "credit": "Wikimedia Commons · 图片作者与许可见原图页"
+  }
+}

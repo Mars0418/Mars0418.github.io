@@ -1,4 +1,4 @@
-const CACHE_NAME='italia-winter-pwa-design-20261130';
+const CACHE_NAME='italia-winter-pwa-five-cities-20261130-2';
 const OFFLINE_URLS=[
   "./",
   "./index.html",
@@ -37,7 +37,30 @@ const OFFLINE_URLS=[
   "./assets/vatican.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./sight-details.js",
+  "./assets/sight-credits.json",
+  "./assets/sight-forum.jpg",
+  "./assets/sight-constantine.jpg",
+  "./assets/sight-angelo.jpg",
+  "./assets/sight-angelbridge.jpg",
+  "./assets/sight-spanish.jpg",
+  "./assets/sight-accademia.jpg",
+  "./assets/sight-baptistery.jpg",
+  "./assets/sight-vecchio.jpg",
+  "./assets/sight-medici.jpg",
+  "./assets/sight-signoria.jpg",
+  "./assets/sight-croce.jpg",
+  "./assets/sight-galleria.jpg",
+  "./assets/sight-novecento.jpg",
+  "./assets/sight-musei.jpg",
+  "./assets/sight-unibo.jpg",
+  "./assets/sight-porticoes.jpg",
+  "./assets/sight-maggiore.jpg",
+  "./assets/sight-scala.jpg",
+  "./assets/sight-adi.jpg",
+  "./assets/sight-peace.jpg",
+  "./assets/sight-sempione.jpg"
 ];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(OFFLINE_URLS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('italia-winter-pwa-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
