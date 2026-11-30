@@ -20,8 +20,8 @@
 <body>
   <header class="topbar">
     <div class="shell top-inner">
-      <button class="brand" type="button" data-view="journey" aria-label="意大利冬访首页"><span class="brand-mark" data-icon="compass"></span><span>ITALIA<span class="brand-divider"></span><small>冬访地图</small></span></button>
-      <nav aria-label="主导航"><button class="nav-tab nav-current" type="button" data-view="journey" aria-pressed="true">行程与地图</button><button class="nav-tab" type="button" data-view="explore" aria-pressed="false">城市与餐馆</button><button class="nav-tab" type="button" data-view="guide" aria-pressed="false">旅行指南</button></nav>
+      <button class="brand" type="button" data-view="explore" aria-label="意大利冬访首页"><span class="brand-mark" data-icon="compass"></span><span>ITALIA<span class="brand-divider"></span><small>冬访地图</small></span></button>
+      <nav aria-label="主导航"><button class="nav-tab nav-current" type="button" data-view="explore" aria-pressed="true">城市与餐馆</button><button class="nav-tab" type="button" data-view="journey" aria-pressed="false">行程与地图</button><button class="nav-tab" type="button" data-view="guide" aria-pressed="false">旅行指南</button></nav>
       <div class="top-actions"><button class="install-button" id="offline-download" type="button" hidden>离线资料</button><button class="install-button" id="install-app" type="button" hidden>安装到桌面</button><button class="saved-button" id="open-saved" type="button" data-icon-left="heart">收藏 <span id="saved-count">0</span></button></div>
     </div>
   </header>
@@ -33,9 +33,9 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow"><span></span> ITALIA IN INVERNO <span></span></p>
-          <h1 id="main-title"><span class="hero-title-line">冬日</span><span class="hero-title-line">意大利</span></h1>
+          <h1 id="main-title"><span class="hero-title-line">永恒</span><span class="hero-title-line">罗马</span></h1>
           <p class="hero-sub" id="hero-subtitle">古迹、广场与冬日街巷</p>
-          <div class="hero-actions"><button class="button primary" type="button" data-open-itinerary>查看行程 <span data-icon="arrow-down"></span></button></div>
+          <div class="hero-actions"><button class="button primary" type="button" data-open-places>探索这座城 <span data-icon="arrow-down"></span></button></div>
         </div>
         <div class="hero-meta"><span class="eyebrow">JANUARY 2027</span><strong>01.20 <i></i> 01.30</strong><p>11 天 · 9 晚 · 意大利支队</p></div>
         <div class="hero-rail" aria-label="城市封面切换">
@@ -49,9 +49,9 @@
       </div>
     </section>
 
-    <section class="view-section shell section is-active" data-view-panel="journey" id="journey" aria-labelledby="journey-title">
+    <section class="view-section shell section" data-view-panel="journey" id="journey" aria-labelledby="journey-title">
       <div class="section-heading">
-        <div><p class="eyebrow kicker">01 / THE JOURNEY</p><h2 id="journey-title">行程与离线地图</h2></div>
+        <div><p class="eyebrow kicker">02 / THE JOURNEY</p><h2 id="journey-title">行程与离线地图</h2></div>
         <p class="heading-note">点日期看当天安排，点图钉探索城市。<br>集合、发车与入场以领队确认单为准。</p>
       </div>
       <div id="journey-dates" class="day-strip" aria-label="选择行程日期"></div>
@@ -69,10 +69,10 @@
       <div id="map-links" class="map-links"></div>
     </section>
 
-    <section class="view-section discovery" data-view-panel="explore" id="explore" aria-labelledby="explore-title">
+    <section class="view-section discovery is-active" data-view-panel="explore" id="explore" aria-labelledby="explore-title">
       <div class="shell section">
         <div class="section-heading">
-          <div><p class="eyebrow kicker">02 / EXPLORE ITALIA</p><h2 id="explore-title">城市、景点与餐馆</h2></div>
+          <div><p class="eyebrow kicker">01 / EXPLORE ITALIA</p><h2 id="explore-title">城市、景点与餐馆</h2></div>
           <label class="search"><span data-icon="search"></span><input id="search" placeholder="搜索城市、景点、餐馆或意大利语名" type="search" aria-label="搜索城市、景点与餐馆"></label>
         </div>
         <div id="city-cards" class="city-cards"></div>

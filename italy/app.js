@@ -123,6 +123,14 @@ const sightTicket=p=>SIGHT_DETAILS.prices[p.id]||'票价待确认';
 const sightGuide=p=>SIGHT_DETAILS.placeGuides[p.id]||SIGHT_DETAILS.guides[p.city];
 const sightPhotoLabel=p=>SIGHT_DETAILS.images[p.id]||p.photo?'地点照片':'城市风貌 · 非该地点实拍';
 const sightCredit=p=>SIGHT_DETAILS.credits[p.id]?safeLink(SIGHT_DETAILS.credits[p.id].url,'照片来源与许可','small-card-link'):'';
+function renderPlaceCard(p){
+  const food=p.type==='餐馆';
+  const fields=food?`<p><b>口味</b> ${esc(p.taste)}</p><p><b>等位预留</b> ${esc(p.wait)}</p>`:`<p class="place-highlights"><b>看点</b> ${esc(SIGHT_DETAILS.highlights[p.id]||p.desc)}</p>`;
+  return `<article class="restaurant-card place-card" data-place-id="${p.id}" data-place-kind="${food?'restaurant':'sight'}">
+    <button type="button" class="restaurant-open" data-poi="${p.id}">${photo(food?p.image:sightImage(p),food?p.dish:p.name)}<span class="restaurant-category">${byCity(p.city).name} · ${food?'菜品示意':normalizedType(p)}</span><strong>${esc(p.name)}</strong><small>${esc(p.local)}</small></button>
+    <div class="restaurant-card-body"><p class="restaurant-price">${food?'预算 '+esc(p.price):'门票 '+esc(sightTicket(p))}</p>${fields}<p class="restaurant-note">${food?esc(p.note):esc(p.tip)}</p>${food?'<p class="estimate-note">预算及等位均为规划估计，非实时信息。</p>':''}<div class="restaurant-card-actions">${button('详情','data-poi="'+p.id+'"')}${heartButton(p.id)}</div>${placeLinks(p,true)}${food?'':`<div class="place-reading">${safeLink(sightGuide(p),'游览攻略 · Wikivoyage（英文）','small-card-link')}${sightCredit(p)}</div>`}</div>
+  </article>`;
+}
 function renderSights(){
   const c=byCity(state.city);
   const q=state.query.toLowerCase().trim().normalize('NFD').replace(/\p{Diacritic}/gu,'');
@@ -132,10 +140,7 @@ function renderSights(){
   $('sights-title').hidden=true;
   $('sight-filter').innerHTML=types.map(t=>`<button type="button" data-filter="${t}" aria-pressed="${state.filter===t}">${t}</button>`).join('');
   const shown=(state.all||state.filter==='餐馆')?allowed:allowed.slice(0,9);
-  $('sights-grid').innerHTML=shown.length?shown.map(p=>p.type==='餐馆'?`<article class="restaurant-card">
-    <button type="button" class="restaurant-open" data-poi="${p.id}">${photo(p.image,p.dish)}<span class="restaurant-category">${byCity(p.city).name} · 菜品示意</span><strong>${esc(p.name)}</strong><small>${esc(p.local)}</small></button>
-    <div class="restaurant-card-body"><p class="restaurant-price">预算 ${esc(p.price)}</p><p><b>口味</b> ${esc(p.taste)}</p><p><b>等位预留</b> ${esc(p.wait)}</p><p class="restaurant-note">${esc(p.note)}</p><p class="estimate-note">预算及等位均为规划估计，非实时信息。</p><div class="restaurant-card-actions">${button('详情','data-poi="'+p.id+'"')}${heartButton(p.id)}</div>${placeLinks(p,true)}</div>
-    </article>`:`<article class="sight-card"><button type="button" class="sight-open" data-poi="${p.id}">${photo(sightImage(p),p.name,'sight-card-image')}<span class="sight-photo-label">${sightPhotoLabel(p)}</span><span class="sight-card-copy"><strong>${esc(p.name)}</strong><small>${byCity(p.city).name} · ${esc(p.local)}</small><em>${esc(p.desc||'按团程了解当地建筑与城市空间。')}</em></span>${icon('right')}</button><div class="sight-card-info"><p><b>门票</b> ${esc(sightTicket(p))}</p><p><b>看点</b> ${esc(p.desc||p.tip)}</p></div>${heartButton(p.id)}${placeLinks(p,true)}<div class="sight-guide-link">${sightGuide(p)?safeLink(sightGuide(p),'游览攻略 · Wikivoyage（英文）','small-card-link'):''}${sightCredit(p)}</div></article>`).join(''):'<p class="empty">没有符合条件的内容。可以换城市、关键词或筛选条件。</p>';
+  $('sights-grid').innerHTML=shown.length?shown.map(renderPlaceCard).join(''):'<p class="empty">没有符合条件的内容。可以换城市、关键词或筛选条件。</p>';
   $('more-sights-wrap').hidden=allowed.length<=9||state.filter==='餐馆';
   $('more-sights').textContent=state.all?'收起列表':`展开全部 ${allowed.length} 个地点`;
 }
@@ -378,7 +383,7 @@ function openDetail(id){
     <div class="dialog-body">
       <p class="eyebrow kicker">${esc(item.local)} · ${p?normalizedType(p):c.stay}</p>
       <h2 id="detail-heading">${esc(item.name)}</h2>
-      <p class="intro">${esc(item.desc)}</p>
+      <p class="intro">${esc(p?(SIGHT_DETAILS.highlights[p.id]||p.desc):item.desc)}</p>
       ${p?`<h3>门票</h3><p>${esc(sightTicket(p))}</p>`:''}<h3>${p?'现场怎么看':'团程与住宿'}</h3>
       <p>${p?esc(p.tip):esc(c.hotel)+' · '+esc(c.stay)+'。以团方确认单为准。'}</p>
       <div class="slot-links">${links.map(d=>`<button type="button" class="small-link" data-day="${d.date}" data-go-day>01.${d.date} 团程</button>`).join('')}</div>
@@ -477,35 +482,37 @@ document.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='search'){state.query=el.value;state.city=null;state.filter='全部';state.all=false;renderCities();renderSights();}
 });
-const HERO_CITIES={rome:{title:['冬日','意大利'],subtitle:'古迹、广场与冬日街巷',location:'罗马 · 古迹与广场',image:'assets/rome.jpg'},vatican:{title:['艺术','梵蒂冈'],subtitle:'馆藏、穹顶与圣彼得广场',location:'梵蒂冈 · 博物馆与大教堂',image:'assets/vatican.jpg'},florence:{title:['文艺','佛罗伦萨'],subtitle:'穹顶、绘画与阿尔诺河畔',location:'佛罗伦萨 · 穹顶与阿尔诺河',image:'assets/florence.jpg'},bologna:{title:['拱廊','博洛尼亚'],subtitle:'大学、双塔与赭红色街区',location:'博洛尼亚 · 拱廊与双塔',image:'assets/bologna.jpg'},milan:{title:['设计','米兰'],subtitle:'哥特建筑、艺术与当代设计',location:'米兰 · 大教堂与设计',image:'assets/milan.jpg'}};
+const HERO_CITIES={rome:{title:['永恒','罗马'],subtitle:'古迹、广场与冬日街巷',location:'罗马 · 古迹与广场',image:'assets/rome.jpg'},vatican:{title:['艺术','梵蒂冈'],subtitle:'馆藏、穹顶与圣彼得广场',location:'梵蒂冈 · 博物馆与大教堂',image:'assets/vatican.jpg'},florence:{title:['文艺','佛罗伦萨'],subtitle:'穹顶、绘画与阿尔诺河畔',location:'佛罗伦萨 · 穹顶与阿尔诺河',image:'assets/florence.jpg'},bologna:{title:['拱廊','博洛尼亚'],subtitle:'大学、双塔与赭红色街区',location:'博洛尼亚 · 拱廊与双塔',image:'assets/bologna.jpg'},milan:{title:['设计','米兰'],subtitle:'哥特建筑、艺术与当代设计',location:'米兰 · 大教堂与设计',image:'assets/milan.jpg'}};
 function switchView(view,focus=false){
-  const id=['journey','explore','guide'].includes(view)?view:'journey';
+  const id=['journey','explore','guide'].includes(view)?view:'explore';
   const previous=document.body.dataset.activeView||'';
   document.querySelectorAll('[data-view-panel]').forEach(panel=>panel.classList.toggle('is-active',panel.dataset.viewPanel===id));
   document.querySelectorAll('.nav-tab').forEach(tab=>{const active=tab.dataset.view===id;tab.classList.toggle('nav-current',active);tab.setAttribute('aria-pressed',active);});
   if(focus)document.querySelector(`[data-view-panel="${id}"]`)?.focus?.({preventScroll:true});
-  $('hero').hidden=id!=='journey';
+  $('hero').hidden=id!=='explore';
   document.body.dataset.activeView=id;
   requestAnimationFrame(()=>{if(id==='journey'&&street){street.invalidateSize();renderStreetLabels();}});
   history.replaceState(null,'','#view='+id);
   if(previous!==id){window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));}
 }
 let heroCity=null,heroAnimation=0;
-function switchHero(city){
+function switchHero(city,showPlaces=false){
   const h=HERO_CITIES[city]||HERO_CITIES.rome;
   const hero=$('hero'),photo=document.querySelector('.hero-slide-image');
-  if(heroCity===city)return;
+  const sameCity=heroCity===city;
   cancelAnimationFrame(heroAnimation);
   hero.querySelectorAll('.incoming-photo,.hero-wipe').forEach(n=>n.remove());
   const old=heroCity;heroCity=city;hero.dataset.coverCity=city;
   state.city=city;state.guideCity=city;state.query='';$('search').value='';
+  if(showPlaces){state.filter='全部';state.all=true;}
   state.day=byCity(city).day;renderDay();renderCities();renderSights();renderGuide();mapFocus(city);
   const setText=()=>{
     $('main-title').innerHTML=h.title.map(x=>`<span class="hero-title-line">${esc(x)}</span>`).join('');
     $('hero-subtitle').textContent=h.subtitle;$('hero-location').textContent=h.location;
   };
   setText();
-  if(!old||matchMedia('(prefers-reduced-motion: reduce)').matches){photo.style.backgroundImage=`url('${h.image}')`;setText();}
+  const finish=()=>{if(showPlaces&&document.body.dataset.activeView==='explore'&&heroCity===city)scrollToPlaces();};
+  if(!old||sameCity||matchMedia('(prefers-reduced-motion: reduce)').matches){photo.style.backgroundImage=`url('${h.image}')`;finish();}
   else{
     const next=document.createElement('div');next.className='hero-slide-image incoming-photo';next.style.backgroundImage=`url('${h.image}')`;photo.after(next);
     const mist=document.createElement('div');mist.className='hero-wipe';hero.append(mist);
@@ -513,9 +520,9 @@ function switchHero(city){
     function frame(now){
       begin??=now;const t=Math.min(1,(now-begin)/1100),p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,edge=p*140;
       next.style.maskImage=`linear-gradient(to left,black ${edge-40}%,transparent ${edge}%)`;
-      next.style.webkitMaskImage=next.style.maskImage;next.style.transform=`scale(${1.1-.055*p})`;
+      next.style.webkitMaskImage=next.style.maskImage;
       mist.style.opacity=String(Math.sin(Math.PI*t)*.7);mist.style.transform=`translateX(${50-100*p}%)`;
-      if(t<1)heroAnimation=requestAnimationFrame(frame);else{photo.style.backgroundImage=`url('${h.image}')`;next.remove();mist.remove();}
+      if(t<1)heroAnimation=requestAnimationFrame(frame);else{photo.style.backgroundImage=`url('${h.image}')`;next.remove();mist.remove();finish();}
     }
     next.style.maskImage='linear-gradient(to left,transparent,transparent)';heroAnimation=requestAnimationFrame(frame);
   }
@@ -525,10 +532,15 @@ function switchHero(city){
 window.addEventListener('scroll',()=>document.querySelector('.topbar').classList.toggle('is-scrolled',scrollY>100),{passive:true});
 window.addEventListener('hashchange',()=>switchView(location.hash.replace('#view=','').replace('#','')));
 document.querySelectorAll('button[data-view]').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
-document.querySelector('[data-open-itinerary]').addEventListener('click',()=>$('journey').scrollIntoView({block:'start',behavior:'smooth'}));
-document.querySelectorAll('button[data-hero-city]').forEach(button=>button.addEventListener('click',()=>switchHero(button.dataset.heroCity)));
+function scrollToPlaces(){
+  const top=document.querySelector('.sights-top').getBoundingClientRect().top+scrollY;
+  const header=document.querySelector('.topbar').getBoundingClientRect().height;
+  window.scrollTo({top:Math.max(0,top-header-16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+document.querySelector('[data-open-places]').addEventListener('click',()=>{state.all=true;renderSights();scrollToPlaces();});
+document.querySelectorAll('button[data-hero-city]').forEach(button=>button.addEventListener('click',()=>switchHero(button.dataset.heroCity,true)));
 $('map-city').innerHTML=CITIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-switchHero('rome');switchView(location.hash.replace('#view=','').replace('#','')||'journey');
+switchHero('rome');switchView(location.hash.replace('#view=','').replace('#','')||'explore');
 renderDay();renderMap();renderCities();renderSights();renderGuide();renderSaved();setMapLayer('street');
 
 // PWA: install from the browser and explicitly prepare the full offline bundle.
