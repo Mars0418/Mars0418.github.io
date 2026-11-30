@@ -1,4 +1,4 @@
-const CACHE_NAME='italia-winter-pwa-v3';
+const CACHE_NAME='italia-winter-pwa-design-20261130';
 const OFFLINE_URLS=[
   "./",
   "./index.html",
@@ -39,14 +39,20 @@ const OFFLINE_URLS=[
   "./icons/icon-512.png",
   "./manifest.webmanifest"
 ];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(OFFLINE_URLS)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
-async function cacheAll(){const cache=await caches.open(CACHE_NAME);await Promise.all(OFFLINE_URLS.map(url=>cache.add(url).catch(()=>null)));}
-self.addEventListener('message',event=>{if(event.data?.type==='CACHE_ALL')event.waitUntil(cacheAll().then(()=>event.source?.postMessage({type:'CACHED'})));if(event.data?.type==='SKIP_WAITING')self.skipWaiting();});
-self.addEventListener('fetch',event=>{
-  const request=event.request;
-  if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
-  if(request.mode==='navigate'){event.respondWith(fetch(request).then(response=>{const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./index.html',copy));return response;}).catch(()=>caches.match('./index.html')));return;}
-  event.respondWith(caches.match(request).then(cached=>cached||fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}return response;}).catch(()=>Response.error())));
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(OFFLINE_URLS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('italia-winter-pwa-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
+self.addEventListener('message',event=>{
+ if(event.data?.type==='CACHE_ALL')event.waitUntil((async()=>{
+  try{const cache=await caches.open(CACHE_NAME);const checks=await Promise.all(OFFLINE_URLS.map(url=>cache.match(url)));if(checks.some(r=>!r))await cache.addAll(OFFLINE_URLS);event.source?.postMessage({type:'CACHED'});}
+  catch{event.source?.postMessage({type:'CACHE_FAILED'});}
+ })());
 });
-
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url),base=new URL(self.registration.scope);
+ if(request.method!=='GET'||url.origin!==base.origin||!url.pathname.startsWith(base.pathname))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  const cached=await cache.match(request.mode==='navigate'?'./index.html':request);
+  return cached||fetch(request);
+ })());
+});

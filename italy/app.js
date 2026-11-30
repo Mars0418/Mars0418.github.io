@@ -436,7 +436,7 @@ document.addEventListener('click',e=>{
   if(d.mapCity||d.cityInfo||d.poi){openDetail(d.mapCity??d.cityInfo??d.poi);return;}
   if(d.heart){toggleSave(d.heart);return;}
   if(d.focusCity||d.locate){
-    const p=byPoi(d.locate)||byRestaurant(d.locate);closeDialog('detail');mapFocus(p?.city??d.focusCity,p?.id);switchView('journey');return;
+    const p=byPoi(d.locate)||byRestaurant(d.locate);closeDialog('detail');mapFocus(p?.city??d.focusCity,p?.id);switchView('journey');setTimeout(()=>$('journey').scrollIntoView({block:'start',behavior:'instant'}),40);return;
   }
   if(d.savedItem){closeDialog('saved');openDetail(d.savedItem);return;}
   if(d.city||d.showCity){
@@ -476,31 +476,56 @@ const HERO_CITIES={rome:{title:['冬日','意大利'],subtitle:'从古罗马到�
 function switchView(view,focus=false){
   const id=['journey','explore','guide'].includes(view)?view:'journey';
   document.querySelectorAll('[data-view-panel]').forEach(panel=>panel.classList.toggle('is-active',panel.dataset.viewPanel===id));
-  document.querySelectorAll('.nav-tab').forEach(tab=>{const active=tab.dataset.view===id;tab.classList.toggle('nav-current',active);tab.setAttribute('aria-selected',active);});
+  document.querySelectorAll('.nav-tab').forEach(tab=>{const active=tab.dataset.view===id;tab.classList.toggle('nav-current',active);tab.setAttribute('aria-pressed',active);});
   if(focus)document.querySelector(`[data-view-panel="${id}"]`)?.focus?.({preventScroll:true});
   $('hero').hidden=id!=='journey';
   document.body.dataset.view=id;
   requestAnimationFrame(()=>{if(id==='journey'&&street){street.invalidateSize();renderStreetLabels();}});
-  history.replaceState(null,'','#'+id);
+  history.replaceState(null,'','#view='+id);
   window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
 }
+let heroCity=null,heroAnimation=0;
 function switchHero(city){
   const h=HERO_CITIES[city]||HERO_CITIES.rome;
-  const hero=document.querySelector('.cinematic-hero');hero.dataset.heroCity=city;
-  document.querySelector('.hero-slide-image').style.backgroundImage=`url('${h.image}')`;
-  $('main-title').innerHTML=h.title.map(x=>`<span class="hero-title-line">${esc(x)}</span>`).join('');
-  $('hero-subtitle').textContent=h.subtitle;$('hero-location').textContent=h.location;
-  document.querySelectorAll('[data-hero-city]').forEach(btn=>btn.classList.toggle('active',btn.dataset.heroCity===city));
+  const hero=$('hero'),photo=document.querySelector('.hero-slide-image');
+  if(heroCity===city)return;
+  cancelAnimationFrame(heroAnimation);
+  hero.querySelectorAll('.incoming-photo,.hero-wipe').forEach(n=>n.remove());
+  const old=heroCity;heroCity=city;hero.dataset.heroCity=city;
+  const setText=()=>{
+    $('main-title').innerHTML=h.title.map(x=>`<span class="hero-title-line">${esc(x)}</span>`).join('');
+    $('hero-subtitle').textContent=h.subtitle;$('hero-location').textContent=h.location;
+  };
+  if(!old||matchMedia('(prefers-reduced-motion: reduce)').matches){photo.style.backgroundImage=`url('${h.image}')`;setText();}
+  else{
+    const next=document.createElement('div');next.className='hero-slide-image incoming-photo';next.style.backgroundImage=`url('${h.image}')`;photo.after(next);
+    const mist=document.createElement('div');mist.className='hero-wipe';hero.append(mist);
+    let begin=null,textChanged=false;
+    function frame(now){
+      begin??=now;const t=Math.min(1,(now-begin)/1100),p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,edge=p*140;
+      next.style.maskImage=`linear-gradient(to left,black ${edge-40}%,transparent ${edge}%)`;
+      next.style.webkitMaskImage=next.style.maskImage;next.style.transform=`scale(${1.1-.055*p})`;
+      mist.style.opacity=String(Math.sin(Math.PI*t)*.7);mist.style.transform=`translateX(${50-100*p}%)`;
+      if(t>.4&&!textChanged){setText();textChanged=true;}
+      if(t<1)heroAnimation=requestAnimationFrame(frame);else{photo.style.backgroundImage=`url('${h.image}')`;next.remove();mist.remove();}
+    }
+    next.style.maskImage='linear-gradient(to left,transparent,transparent)';heroAnimation=requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('button[data-hero-city]').forEach(btn=>{const active=btn.dataset.heroCity===city;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',active);});
+  requestAnimationFrame(()=>{const active=hero.querySelector('.hero-thumb.active');if(active){const rail=hero.querySelector('.hero-rail');rail.style.setProperty('--ring-y',(active.offsetTop+active.offsetHeight/2)+'px');}});
 }
+window.addEventListener('scroll',()=>document.querySelector('.topbar').classList.toggle('is-scrolled',scrollY>100),{passive:true});
+window.addEventListener('hashchange',()=>switchView(location.hash.replace('#view=','').replace('#','')));
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-open-itinerary]')){$('journey').scrollIntoView({block:'start',behavior:'smooth'});return;}
-  const view=e.target.closest('[data-view]');
+  const view=e.target.closest('button[data-view]');
   if(view){e.preventDefault();switchView(view.dataset.view);return;}
-  const hero=e.target.closest('[data-hero-city]');
+  const hero=e.target.closest('button[data-hero-city]');
   if(hero){switchHero(hero.dataset.heroCity);return;}
 });
 $('map-city').innerHTML=CITIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-switchHero('rome');switchView(location.hash.slice(1)||'journey');
+switchHero('rome');switchView(location.hash.replace('#view=','').replace('#','')||'journey');
 renderDay();renderMap();renderCities();renderSights();renderGuide();renderSaved();setMapLayer('street');
 
 // PWA: install from the browser and explicitly prepare the full offline bundle.
@@ -513,8 +538,10 @@ installApp?.addEventListener('click',async()=>{
 });
 window.addEventListener('appinstalled',()=>{installApp.hidden=true;toast('已安装到桌面');});
 if('serviceWorker' in navigator && location.protocol!=='file:'){
-  navigator.serviceWorker.register('./sw.js').then(()=>{offlineDownload.hidden=false;}).catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='CACHED')toast('离线资料已准备完成');});
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>{offlineDownload.hidden=false;}).catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='CACHED')toast('离线资料已准备完成');if(event.data?.type==='CACHE_FAILED')toast('离线资料未完成，请联网后重试');});
+  const wasControlled=Boolean(navigator.serviceWorker.controller);let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wasControlled&&!refreshing){refreshing=true;location.reload();}});
 }
 offlineDownload?.addEventListener('click',()=>{
   const worker=navigator.serviceWorker?.controller;
