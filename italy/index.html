@@ -19,33 +19,34 @@
 <body>
   <header class="topbar">
     <div class="shell top-inner">
-      <a class="brand" href="#" aria-label="意大利冬访首页"><span class="brand-mark" data-icon="compass"></span><span>ITALIA<span class="brand-divider"></span><small>冬访地图</small></span></a>
-      <nav aria-label="主导航"><a href="#journey" class="nav-current">行程与地图</a><a href="#explore">城市、景点与餐馆</a><a href="#guide">旅行指南</a></nav>
+      <button class="brand" type="button" data-view="journey" aria-label="意大利冬访首页"><span class="brand-mark" data-icon="compass"></span><span>ITALIA<span class="brand-divider"></span><small>冬访地图</small></span></button>
+      <nav aria-label="主导航"><button class="nav-tab nav-current" type="button" data-view="journey" aria-selected="true">行程与地图</button><button class="nav-tab" type="button" data-view="explore" aria-selected="false">城市与餐馆</button><button class="nav-tab" type="button" data-view="guide" aria-selected="false">旅行指南</button></nav>
       <div class="top-actions"><button class="install-button" id="offline-download" type="button" hidden>离线资料</button><button class="install-button" id="install-app" type="button" hidden>安装到桌面</button><button class="saved-button" id="open-saved" type="button" data-icon-left="heart">收藏 <span id="saved-count">0</span></button></div>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="main-title">
+    <section class="hero cinematic-hero" id="hero" aria-labelledby="main-title">
+      <div class="hero-slide-image" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow"><span></span> ITALIA IN INVERNO <span></span></p>
-          <h1 id="main-title">意大利冬访<span>从罗马到米兰</span></h1>
-          <p class="hero-sub">古典遗迹、文艺复兴与设计之城</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#journey">探索行程 <span data-icon="arrow-down"></span></a>
-          </div>
+          <h1 id="main-title"><span class="hero-title-line">冬日</span><span class="hero-title-line">意大利</span></h1>
+          <p class="hero-sub" id="hero-subtitle">从古罗马到米兰设计，沿着冬季团程慢慢看一座城</p>
+          <div class="hero-actions"><button class="button primary" type="button" data-open-itinerary>查看行程 <span data-icon="arrow-down"></span></button></div>
         </div>
-        <div class="hero-meta">
-          <span class="eyebrow">JANUARY 2027</span>
-          <strong>01.20 <i></i> 01.30</strong>
-          <p>11 天 · 9 晚 · 意大利支队</p>
+        <div class="hero-meta"><span class="eyebrow">JANUARY 2027</span><strong>01.20 <i></i> 01.30</strong><p>11 天 · 9 晚 · 意大利支队</p></div>
+        <div class="hero-rail" aria-label="城市封面切换">
+          <button type="button" class="hero-thumb active" data-hero-city="rome"><img src="assets/rome.jpg" alt="罗马"/><span>罗马</span></button>
+          <button type="button" class="hero-thumb" data-hero-city="florence"><img src="assets/florence.jpg" alt="佛罗伦萨"/><span>佛罗伦萨</span></button>
+          <button type="button" class="hero-thumb" data-hero-city="milan"><img src="assets/milan.jpg" alt="米兰"/><span>米兰</span></button>
         </div>
-        <div class="photo-credit"><span data-icon="pin"></span> 佛罗伦萨 · 圣母百花大教堂</div>
+        <div class="photo-credit"><span data-icon="pin"></span><span id="hero-location">罗马 · 古迹与广场</span></div>
       </div>
     </section>
 
-    <section class="shell section" id="journey" aria-labelledby="journey-title">
+    <section class="view-section shell section is-active" data-view-panel="journey" id="journey" aria-labelledby="journey-title">
       <div class="section-heading">
         <div><p class="eyebrow kicker">01 / THE JOURNEY</p><h2 id="journey-title">行程与离线地图</h2></div>
         <p class="heading-note">点日期看当天安排，点图钉探索城市。<br>集合、发车与入场以领队确认单为准。</p>
@@ -65,7 +66,7 @@
       <div id="map-links" class="map-links"></div>
     </section>
 
-    <section class="discovery" id="explore" aria-labelledby="explore-title">
+    <section class="view-section discovery" data-view-panel="explore" id="explore" aria-labelledby="explore-title">
       <div class="shell section">
         <div class="section-heading">
           <div><p class="eyebrow kicker">02 / EXPLORE ITALIA</p><h2 id="explore-title">城市、景点与餐馆</h2></div>
@@ -81,7 +82,7 @@
       </div>
     </section>
 
-    <section class="shell section" id="guide" aria-labelledby="guide-title">
+    <section class="view-section shell section" data-view-panel="guide" id="guide" aria-labelledby="guide-title">
       <div class="section-heading">
         <div><p class="eyebrow kicker">03 / FIELD GUIDE</p><h2 id="guide-title">冬季旅行指南</h2></div>
         <p class="heading-note">按城市查看穿衣和美食。<br>跨城、接送机和场馆入场跟随团队。</p>

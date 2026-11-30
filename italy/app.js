@@ -112,7 +112,7 @@ function setDay(date,scroll=false,restoreFocus=false){
     target?.focus({preventScroll:true});
     target?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   }
-  if(scroll)$('journey').scrollIntoView({block:'start'});
+  if(scroll){switchView('journey');requestAnimationFrame(()=>$('journey').scrollIntoView({block:'start',behavior:'instant'}));}
 }
 
 function renderCities(){
@@ -346,7 +346,7 @@ async function getForecast(cityId=state.guideCity){
 function guideOn(id,topic){
   if(byCity(id))state.guideCity=id;
   if(topics.includes(topic))state.guide=topic;
-  renderGuide();$('guide').scrollIntoView({block:'start'});
+  renderGuide();switchView('guide');
 }
 
 function openDialog(type){
@@ -436,14 +436,14 @@ document.addEventListener('click',e=>{
   if(d.mapCity||d.cityInfo||d.poi){openDetail(d.mapCity??d.cityInfo??d.poi);return;}
   if(d.heart){toggleSave(d.heart);return;}
   if(d.focusCity||d.locate){
-    const p=byPoi(d.locate)||byRestaurant(d.locate);closeDialog('detail');mapFocus(p?.city??d.focusCity,p?.id);$('journey').scrollIntoView({block:'start'});return;
+    const p=byPoi(d.locate)||byRestaurant(d.locate);closeDialog('detail');mapFocus(p?.city??d.focusCity,p?.id);switchView('journey');return;
   }
   if(d.savedItem){closeDialog('saved');openDetail(d.savedItem);return;}
   if(d.city||d.showCity){
     const id=d.city??d.showCity;
     state.city=d.showCity?id:state.city===id?null:id;if(d.showCity)state.filter='景点';state.all=false;
     state.query='';$('search').value='';renderCities();renderSights();
-    if(d.showCity){closeDialog('detail');$('explore').scrollIntoView({block:'start'});}
+    if(d.showCity){closeDialog('detail');switchView('explore');}
     else $('city-cards').querySelector(`[data-city="${id}"]`)?.focus({preventScroll:true});
     return;
   }
@@ -472,11 +472,35 @@ document.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='search'){state.query=el.value;state.city=null;state.filter='全部';state.all=false;renderCities();renderSights();}
 });
-document.querySelector('nav').addEventListener('click',e=>{
-  if(!e.target.closest('a'))return;
-  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('nav-current',a===e.target.closest('a'));
+const HERO_CITIES={rome:{title:['冬日','意大利'],subtitle:'从古罗马到米兰设计，沿着冬季团程慢慢看一座城',location:'罗马 · 古迹与广场',image:'assets/rome.jpg'},florence:{title:['文艺','佛罗伦萨'],subtitle:'在阿尔诺河畔，走进文艺复兴的光影与街巷',location:'佛罗伦萨 · 穹顶与阿尔诺河',image:'assets/florence.jpg'},milan:{title:['设计','米兰'],subtitle:'从哥特大教堂走到当代设计与城市公园',location:'米兰 · 大教堂与设计',image:'assets/milan.jpg'}};
+function switchView(view,focus=false){
+  const id=['journey','explore','guide'].includes(view)?view:'journey';
+  document.querySelectorAll('[data-view-panel]').forEach(panel=>panel.classList.toggle('is-active',panel.dataset.viewPanel===id));
+  document.querySelectorAll('.nav-tab').forEach(tab=>{const active=tab.dataset.view===id;tab.classList.toggle('nav-current',active);tab.setAttribute('aria-selected',active);});
+  if(focus)document.querySelector(`[data-view-panel="${id}"]`)?.focus?.({preventScroll:true});
+  $('hero').hidden=id!=='journey';
+  document.body.dataset.view=id;
+  requestAnimationFrame(()=>{if(id==='journey'&&street){street.invalidateSize();renderStreetLabels();}});
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function switchHero(city){
+  const h=HERO_CITIES[city]||HERO_CITIES.rome;
+  const hero=document.querySelector('.cinematic-hero');hero.dataset.heroCity=city;
+  document.querySelector('.hero-slide-image').style.backgroundImage=`url('${h.image}')`;
+  $('main-title').innerHTML=h.title.map(x=>`<span class="hero-title-line">${esc(x)}</span>`).join('');
+  $('hero-subtitle').textContent=h.subtitle;$('hero-location').textContent=h.location;
+  document.querySelectorAll('[data-hero-city]').forEach(btn=>btn.classList.toggle('active',btn.dataset.heroCity===city));
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-open-itinerary]')){$('journey').scrollIntoView({block:'start',behavior:'smooth'});return;}
+  const view=e.target.closest('[data-view]');
+  if(view){e.preventDefault();switchView(view.dataset.view);return;}
+  const hero=e.target.closest('[data-hero-city]');
+  if(hero){switchHero(hero.dataset.heroCity);return;}
 });
 $('map-city').innerHTML=CITIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+switchHero('rome');switchView(location.hash.slice(1)||'journey');
 renderDay();renderMap();renderCities();renderSights();renderGuide();renderSaved();setMapLayer('street');
 
 // PWA: install from the browser and explicitly prepare the full offline bundle.

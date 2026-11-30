@@ -1,4 +1,4 @@
-const CACHE_NAME='italia-winter-pwa-v2';
+const CACHE_NAME='italia-winter-pwa-v3';
 const OFFLINE_URLS=[
   "./",
   "./index.html",
