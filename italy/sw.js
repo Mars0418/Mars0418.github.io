@@ -1,4 +1,4 @@
-const CACHE_NAME='italia-winter-pwa-explore-home-20261130';
+const CACHE_NAME='italia-winter-pwa-explore-pause-20261130';
 const OFFLINE_URLS=[
   "./",
   "./index.html",

@@ -493,14 +493,15 @@ function switchView(view,focus=false){
   document.body.dataset.activeView=id;
   requestAnimationFrame(()=>{if(id==='journey'&&street){street.invalidateSize();renderStreetLabels();}});
   history.replaceState(null,'','#view='+id);
-  if(previous!==id){window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));}
+  if(previous!==id){clearTimeout(heroScrollTimer);window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));}
 }
-let heroCity=null,heroAnimation=0;
+let heroCity=null,heroAnimation=0,heroScrollTimer=0;
 function switchHero(city,showPlaces=false){
   const h=HERO_CITIES[city]||HERO_CITIES.rome;
   const hero=$('hero'),photo=document.querySelector('.hero-slide-image');
   const sameCity=heroCity===city;
   cancelAnimationFrame(heroAnimation);
+  clearTimeout(heroScrollTimer);
   hero.querySelectorAll('.incoming-photo,.hero-wipe').forEach(n=>n.remove());
   const old=heroCity;heroCity=city;hero.dataset.coverCity=city;
   state.city=city;state.guideCity=city;state.query='';$('search').value='';
@@ -511,7 +512,14 @@ function switchHero(city,showPlaces=false){
     $('hero-subtitle').textContent=h.subtitle;$('hero-location').textContent=h.location;
   };
   setText();
-  const finish=()=>{if(showPlaces&&document.body.dataset.activeView==='explore'&&heroCity===city)scrollToPlaces();};
+  const finish=()=>{
+    if(showPlaces&&document.body.dataset.activeView==='explore'&&heroCity===city){
+      // 给封面转场后的画面留出停留时间，再带用户看到城市卡片与筛选区。
+      heroScrollTimer=window.setTimeout(()=>{
+        if(document.body.dataset.activeView==='explore'&&heroCity===city)scrollToExplore();
+      },2000);
+    }
+  };
   if(!old||sameCity||matchMedia('(prefers-reduced-motion: reduce)').matches){photo.style.backgroundImage=`url('${h.image}')`;finish();}
   else{
     const next=document.createElement('div');next.className='hero-slide-image incoming-photo';next.style.backgroundImage=`url('${h.image}')`;photo.after(next);
@@ -536,6 +544,13 @@ function scrollToPlaces(){
   const top=document.querySelector('.sights-top').getBoundingClientRect().top+scrollY;
   const header=document.querySelector('.topbar').getBoundingClientRect().height;
   window.scrollTo({top:Math.max(0,top-header-16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function scrollToExplore(){
+  const target=document.querySelector('#explore');
+  if(!target)return;
+  const top=target.getBoundingClientRect().top+scrollY;
+  const header=document.querySelector('.topbar').getBoundingClientRect().height;
+  window.scrollTo({top:Math.max(0,top-header-10),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 document.querySelector('[data-open-places]').addEventListener('click',()=>{state.all=true;renderSights();scrollToPlaces();});
 document.querySelectorAll('button[data-hero-city]').forEach(button=>button.addEventListener('click',()=>switchHero(button.dataset.heroCity,true)));
