@@ -116,6 +116,34 @@ const FOODS = {
 
 const RESTAURANTS = [
   {
+  "id": "restaurant-florence-dalloste-duomo",
+  "city": "florence",
+  "name": "Trattoria dall’Oste · 圣洛伦佐店",
+  "local": "Borgo San Lorenzo 31R, Firenze",
+  "price": "€€€ · 牛排餐约 €40–70 / 人",
+  "taste": "炭烤厚切 T 骨牛排，肉香浓郁；传统佛罗伦萨式偏生，可点单时确认熟度。另有牛肉酱意面。",
+  "wait": "建议预约；未预约预留 30–60 分钟，仅作行程缓冲，实际等位待店家确认",
+  "dish": "Bistecca alla Fiorentina · 佛罗伦萨 T 骨牛排（菜品示意）",
+  "coord": [
+    43.7741965,
+    11.2547733
+  ],
+  "image": "food-fiorentina",
+  "official": "https://trattoriadalloste.com/",
+  "menu": "https://trattoriadalloste.com/wp-content/uploads/2026/03/OSTE-WEB-ITA-Marzo2026.pdf",
+  "desc": "位于圣洛伦佐教堂与圣母百花大教堂之间、Borgo San Lorenzo 街上的牛排馆。招牌是佛罗伦萨 T 骨牛排，提供 Chianina、Marchigiana 等牛肉选择；适合两三人商量份量后分享，也可选牛肉酱意面。",
+  "note": "牛排预算为规划估计；官网公开菜单未列牛排单价，点单前确认重量、计价及总价。现行菜单另列每人 €4.40 餐位费，2027 年以到店菜单为准。订位认准 Borgo San Lorenzo 31R，电话 +39 055 2026862。",
+  "type": "餐馆",
+  "source": "restaurantSourceDallosteDuomo",
+  "link": "https://www.google.com/maps/search/?api=1&query=Trattoria%20dall%27Oste%20Borgo%20San%20Lorenzo%2031R%20Firenze",
+  "budget": [
+    40,
+    70
+  ],
+  "budgetBand": "high",
+  "checked": "2026-12-02"
+},
+  {
     "id": "restaurant-rome-roscioli",
     "city": "rome",
     "name": "Roscioli Salumeria con Cucina",

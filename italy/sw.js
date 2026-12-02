@@ -1,9 +1,10 @@
-const CACHE_NAME='italia-winter-pwa-explore-pause-20261130';
+const CACHE_NAME='italia-winter-pwa-dalloste-20261202';
 const OFFLINE_URLS=[
   "./",
   "./index.html",
   "./app.js",
   "./data.js",
+  "./assets/food-fiorentina.jpg",
   "./styles.css",
   "./assets/bologna.jpg",
   "./assets/castle.jpg",
